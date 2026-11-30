@@ -103,7 +103,7 @@ Click **Clone** to download the repository.
 
 . In the file browser, navigate to `multi-agent-loan-origination/evaluations/` and open **evaluate_agent.ipynb**:
 +
-image::eval3.png[JupyterLab showing evaluate_agent.ipynb open with Setup cell and environment variables,link=self,window=blank,width=700]
+image::eval3.png[JupyterLab showing the environment cell in evaluate_agent.ipynb with the /mlflow tracking URI,link=self,window=blank,width=700]
 +
 IMPORTANT: **New to JupyterLab?** Use these keyboard shortcuts to run notebook cells: +
 • **Shift+Enter** — Run current cell and move to the next one +
@@ -120,8 +120,11 @@ IMPORTANT: **New to JupyterLab?** Use these keyboard shortcuts to run notebook c
 os.environ["LLM_BASE_URL"] = "<from llm-credentials secret>"
 os.environ["LLM_API_KEY"] = "<from llm-credentials secret>"
 os.environ["LLM_MODEL"] = "qwen3-235b-a22b"
-os.environ["MLFLOW_TRACKING_URI"] = "https://mlflow.redhat-ods-applications.svc.cluster.local:8443"
-os.environ["MLFLOW_EXPERIMENT_NAME"] = "mortgage-ai"
+os.environ.setdefault(
+    "MLFLOW_TRACKING_URI",
+    "https://mlflow.redhat-ods-applications.svc.cluster.local:8443/mlflow",
+)
+os.environ["MLFLOW_EXPERIMENT_NAME"] = "mortgage-ai-eval"
 os.environ["MLFLOW_TRACKING_AUTH"] = "kubernetes"
 os.environ["MLFLOW_TRACKING_INSECURE_TLS"] = "true"
 ----
@@ -142,11 +145,15 @@ image::reveal-values.png[]
 
 . From the same secret, copy the `LLM_BASE_URL` and `LLM_MODEL` values into the matching fields in the notebook cell.
 
-. Run the environment variable configuration, **Setup** and **Configure MLflow** cells. This will take a bit to process. Remember, if the cell shows `[*]` on the left it is still executing.
+. Run the environment variable configuration cell and the **Setup** cell.
 
-. Verify the output shows your MLflow URI, experiment name, and LLM endpoint.
+. In the **Setup** output, verify that **MLflow URI** is `pass:[https://mlflow.redhat-ods-applications.svc.cluster.local:8443/mlflow]`. Check that **Experiment** is `mortgage-ai-eval` and that **LLM Base URL** matches your endpoint.
 +
-image::setup-expected-output.png[]
+image::setup-expected-output.png[Notebook Setup output showing the workshop MLflow tracking URI and evaluation experiment]
++
+If the URI still ends in `:8443`, the kernel already has the old value. Run `os.environ.pop("MLFLOW_TRACKING_URI", None)` in a new cell, then rerun the configuration and **Setup** cells to pick up the workshop default.
++
+Once the URI is correct, run **Configure MLflow**.
 +
 TIP: You can run cells one by one with **Shift+Enter**, or click the **Restart the kernel and run all cells** button (fast-forward icon) in the toolbar to execute the entire notebook at once:
 +

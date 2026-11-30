@@ -107,11 +107,11 @@ image::eval20.png[Create run form showing run type project experiment and run na
 . Scroll down to **Parameters** and configure the required values:
 +
 --
-* **mlflow_tracking_uri**: `pass:[https://mlflow.redhat-ods-applications.svc.cluster.local:8443]`
+* **mlflow_tracking_uri**: `pass:[https://mlflow.redhat-ods-applications.svc.cluster.local:8443/mlflow]`
 * **mlflow_workspace**: `{user_project}`
 --
 +
-image::eval21.png[Create run Parameters section showing agent_name dataset_name mlflow_experiment_name mlflow_tracking_uri and mlflow_workspace,link=self,window=blank,width=500]
+image::eval21.png[Create run parameters with the tracking URI ending in /mlflow and wksp-user1 as the example workspace,link=self,window=blank,width=500]
 +
 The other parameters (`agent_name`, `dataset_name`, `mlflow_experiment_name`) use sensible defaults. Click **Create run**.
 
@@ -174,7 +174,9 @@ This notebook is purpose-built for prompt regression detection. It registers a m
 
 . Run the environment variables configuration cell. Copy the **LLM_API_KEY**, **LLM_BASE_URL**, and **LLM_MODEL** values from **evaluate_agent.ipynb** (same as Module 5).
 
-. Run the **Setup**, **Configure MLflow** and **1. Load Existing Prompt (Version 1)** cells.
+. Run **Setup** and check that **MLflow URI** matches the `mlflow_tracking_uri` you entered in Exercise 2, including `/mlflow`. The notebook uses your workbench namespace (`{user_project}`) as its default MLflow workspace.
+
+. Run **Configure MLflow** and **1. Load Existing Prompt (Version 1)** to load the prompt you registered in Module 5.
 
 === Review the modified prompt
 
